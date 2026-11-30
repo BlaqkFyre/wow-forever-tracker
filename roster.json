@@ -78,13 +78,13 @@
     "guild": "Hammer Squad",
     "profs": [
      [
-      "Mining",
+      "Blacksmithing",
       300,
       300
      ],
      [
-      "Blacksmithing",
-      295,
+      "Mining",
+      300,
       300
      ],
      [
@@ -158,7 +158,7 @@
     "ilvl": 53,
     "race": "Human",
     "cls": "Paladin",
-    "spec": "Protection",
+    "spec": "Retribution",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "Crusade",
@@ -337,7 +337,12 @@
      ],
      [
       "Cooking",
-      299,
+      300,
+      300
+     ],
+     [
+      "First Aid",
+      300,
       300
      ],
      [
@@ -346,14 +351,9 @@
       300
      ],
      [
-      "First Aid",
-      215,
-      225
-     ],
-     [
       "Fishing",
-      79,
-      150
+      150,
+      225
      ]
     ],
     "rep": [
@@ -378,7 +378,7 @@
     "slug": "asmongold-thereal",
     "render": "165/4427685",
     "bg": "human",
-    "level": 51,
+    "level": 52,
     "ilvl": 43,
     "race": "Human",
     "cls": "Warrior",
@@ -612,7 +612,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     59
+     60
     ],
     "share": "0oTkn6fJ"
    }
