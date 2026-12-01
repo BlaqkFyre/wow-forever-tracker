@@ -352,7 +352,7 @@
      ],
      [
       "Fishing",
-      150,
+      225,
       225
      ]
     ],
@@ -520,7 +520,7 @@
     "ilvl": 44,
     "race": "Gnome",
     "cls": "Mage",
-    "spec": "Arcane",
+    "spec": "Frost",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "Phase IX",
@@ -532,7 +532,7 @@
      ],
      [
       "Tailoring",
-      232,
+      233,
       300
      ],
      [
@@ -554,7 +554,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     58
+     60
     ],
     "share": "syXsTsJD"
    }
