@@ -158,7 +158,7 @@
     "ilvl": 53,
     "race": "Human",
     "cls": "Paladin",
-    "spec": "Retribution",
+    "spec": "Protection",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "Crusade",
@@ -192,7 +192,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     57
+     58
     ],
     "share": "DZDl8oYa"
    }
@@ -347,13 +347,13 @@
      ],
      [
       "Herbalism",
-      284,
+      300,
       300
      ],
      [
       "Fishing",
-      225,
-      225
+      235,
+      300
      ]
     ],
     "rep": [
@@ -378,7 +378,7 @@
     "slug": "asmongold-thereal",
     "render": "165/4427685",
     "bg": "human",
-    "level": 52,
+    "level": 54,
     "ilvl": 43,
     "race": "Human",
     "cls": "Warrior",
@@ -411,7 +411,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     57
+     58
     ],
     "share": "FvzjhwOX"
    }
@@ -474,7 +474,7 @@
     "profs": [
      [
       "Enchanting",
-      53,
+      56,
       75
      ],
      [
@@ -537,7 +537,7 @@
      ],
      [
       "Enchanting",
-      172,
+      173,
       225
      ],
      [
