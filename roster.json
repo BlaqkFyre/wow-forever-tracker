@@ -352,14 +352,14 @@
      ],
      [
       "Fishing",
-      235,
+      242,
       300
      ]
     ],
     "rep": [
-     "Stormwind",
+     "Stormpike Guard",
      "Revered",
-     54
+     87
     ],
     "share": "0DqVYjSJ"
    }
@@ -378,7 +378,7 @@
     "slug": "asmongold-thereal",
     "render": "165/4427685",
     "bg": "human",
-    "level": 54,
+    "level": 55,
     "ilvl": 43,
     "race": "Human",
     "cls": "Warrior",
@@ -411,7 +411,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     58
+     61
     ],
     "share": "FvzjhwOX"
    }
@@ -474,7 +474,7 @@
     "profs": [
      [
       "Enchanting",
-      56,
+      57,
       75
      ],
      [
@@ -520,7 +520,7 @@
     "ilvl": 44,
     "race": "Gnome",
     "cls": "Mage",
-    "spec": "Frost",
+    "spec": "Arcane",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "Phase IX",
@@ -531,14 +531,14 @@
       300
      ],
      [
-      "Tailoring",
-      233,
+      "Enchanting",
+      257,
       300
      ],
      [
-      "Enchanting",
-      173,
-      225
+      "Tailoring",
+      233,
+      300
      ],
      [
       "Cooking",
@@ -600,7 +600,7 @@
      ],
      [
       "Cooking",
-      225,
+      229,
       300
      ],
      [
