@@ -378,7 +378,7 @@
     <span class="fact">Level cap <b>60</b></span>
     <span class="fact">World first 60 <b>Team JokerD · ~52h</b></span>
     <span class="fact">Raids unlock <b>9 Dec</b> <span id="raidCountdown"></span></span>
-    <span class="fact">Armory checked <b id="checked">3 Dec, 1:30 PM AEDT</b> · every 3h</span>
+    <span class="fact">Armory checked <b id="checked">4 Dec, 3:27 PM AEDT</b> · every 3h</span>
   </div>
   <div class="legend"><span>Tap a card to flip it to its gear. Tap or hover an item for its tooltip, where it comes from and the Forever vs Classic changes:</span>
     <span><span class="sw" style="background:var(--new)"></span>new in Forever</span>
@@ -417,9 +417,9 @@
   </footer>
 </main>
 
-<script src="gear-data.js?v=93e80234ce44cabc"></script>
-<script src="events.js?v=c75063a24e"></script>
-<script src="chars.js?v=c2f2e6f4e9ee"></script>
+<script src="gear-data.js?v=4c325b4490af4f49"></script>
+<script src="events.js?v=0b7cfc1c52"></script>
+<script src="chars.js?v=c914164c5ad0"></script>
 <script>
 const CLASS = {
   Druid:{c:"#ff7c0a", g:'<path d="M50 8c-6 14-22 18-22 36 0 12 9 22 22 22s22-10 22-22C72 26 56 22 50 8z" fill="#ff7c0a"/>'},
@@ -473,11 +473,6 @@ const ROSTER = [
     "guild": "gay",
     "profs": [
      [
-      "Skinning",
-      300,
-      300
-     ],
-     [
       "Leatherworking",
       251,
       300
@@ -486,6 +481,11 @@ const ROSTER = [
       "First Aid",
       214,
       225
+     ],
+     [
+      "Enchanting",
+      150,
+      150
      ],
      [
       "Cooking",
@@ -552,7 +552,7 @@ const ROSTER = [
     "rep": [
      "Undercity",
      "Revered",
-     62
+     63
     ]
    },
    {
@@ -618,12 +618,12 @@ const ROSTER = [
       300
      ],
      [
-      "Blacksmithing",
-      215,
+      "Engineering",
+      225,
       225
      ],
      [
-      "Engineering",
+      "Blacksmithing",
       215,
       225
      ],
@@ -792,20 +792,20 @@ const ROSTER = [
       300
      ],
      [
-      "Herbalism",
+      "Fishing",
       300,
       300
      ],
      [
-      "Fishing",
-      242,
+      "Herbalism",
+      300,
       300
      ]
     ],
     "rep": [
-     "Stormpike Guard",
+     "Stormwind",
      "Revered",
-     87
+     54
     ]
    }
   ],
@@ -823,7 +823,7 @@ const ROSTER = [
     "slug": "asmongold-thereal",
     "render": "165/4427685",
     "bg": "human",
-    "level": 55,
+    "level": 57,
     "ilvl": 43,
     "race": "Human",
     "cls": "Warrior",
@@ -856,7 +856,7 @@ const ROSTER = [
     "rep": [
      "Stormwind",
      "Revered",
-     61
+     62
     ]
    }
   ],
@@ -916,6 +916,16 @@ const ROSTER = [
     "guild": "Echo",
     "profs": [
      [
+      "Cooking",
+      300,
+      300
+     ],
+     [
+      "First Aid",
+      141,
+      225
+     ],
+     [
       "Enchanting",
       57,
       75
@@ -923,16 +933,6 @@ const ROSTER = [
      [
       "Alchemy",
       28,
-      75
-     ],
-     [
-      "Cooking",
-      16,
-      75
-     ],
-     [
-      "First Aid",
-      10,
       75
      ]
     ],
@@ -974,7 +974,7 @@ const ROSTER = [
      ],
      [
       "Enchanting",
-      257,
+      260,
       300
      ],
      [
@@ -1053,7 +1053,7 @@ const ROSTER = [
     "rep": [
      "Stormwind",
      "Revered",
-     60
+     61
     ]
    }
   ],
@@ -1498,7 +1498,7 @@ document.getElementById("refresh").addEventListener("click",refreshAll);
 let treesReady = null;
 function loadTrees(){ if (window.TREES) return Promise.resolve(); if (!treesReady) treesReady = new Promise((ok,bad)=>{ const sc=document.createElement("script"); sc.src="talent-trees.js?v=500df386d832"; sc.onload=ok; sc.onerror=bad; document.head.appendChild(sc); }); return treesReady; }
 const TW = document.createElement("div"); TW.id="talwrap"; document.body.appendChild(TW);
-try{ const R=document.documentElement.style; R.setProperty("--tspr",`url(talents.webp?v=c2f2e6f4e9ee)`); R.setProperty("--trows",Math.max(1,Math.ceil(((window.CHARS&&window.CHARS.n)||0)/12))); }catch(e){}
+try{ const R=document.documentElement.style; R.setProperty("--tspr",`url(talents.webp?v=c914164c5ad0)`); R.setProperty("--trows",Math.max(1,Math.ceil(((window.CHARS&&window.CHARS.n)||0)/12))); }catch(e){}
 let talCur = null;
 function iconPos(ix){ const rows=Math.ceil(((window.TICN)||365)/12); return `background-position:${(ix%12)/11*100}% ${rows>1?Math.floor(ix/12)/(rows-1)*100:0}%`; }
 function knownIcons(cls){ const m={}; ROSTER.forEach(r=>r.chars.forEach(c=>{ if(c.cls!==cls||!c.slug||!CH[c.slug]) return; Object.values(CH[c.slug].t).forEach(a=>a.forEach(t=>{ if(t[2]>=0) m[t[0]]=t[2]; })); })); return m; }
