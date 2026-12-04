@@ -32,8 +32,8 @@
      ],
      [
       "Enchanting",
-      150,
-      150
+      210,
+      225
      ],
      [
       "Cooking",
@@ -411,7 +411,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     62
+     63
     ],
     "share": "FvzjhwOX"
    }
@@ -479,7 +479,7 @@
      ],
      [
       "First Aid",
-      141,
+      225,
       225
      ],
      [
@@ -595,7 +595,7 @@
      ],
      [
       "Blacksmithing",
-      248,
+      255,
       300
      ],
      [
@@ -612,7 +612,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     61
+     62
     ],
     "share": "0oTkn6fJ"
    }
@@ -636,7 +636,7 @@
     "ilvl": 54,
     "race": "Gnome",
     "cls": "Rogue",
-    "spec": "Subtlety",
+    "spec": "Combat",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "D E A T H",
