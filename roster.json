@@ -101,7 +101,7 @@
     "rep": [
      "Frostwolf Clan",
      "Revered",
-     76
+     83
     ],
     "share": "p7StRJ1Y"
    },
@@ -378,7 +378,7 @@
     "slug": "asmongold-thereal",
     "render": "165/4427685",
     "bg": "human",
-    "level": 57,
+    "level": 59,
     "ilvl": 43,
     "race": "Human",
     "cls": "Warrior",
@@ -411,7 +411,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     63
+     65
     ],
     "share": "FvzjhwOX"
    }
@@ -489,9 +489,9 @@
      ]
     ],
     "rep": [
-     "Orgrimmar",
+     "Frostwolf Clan",
      "Revered",
-     54
+     63
     ],
     "share": "hzEKF2CT"
    }
@@ -631,7 +631,7 @@
     "ilvl": 54,
     "race": "Gnome",
     "cls": "Rogue",
-    "spec": "Combat",
+    "spec": "Subtlety",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "D E A T H",
