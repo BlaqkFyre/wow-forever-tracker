@@ -99,9 +99,9 @@
      ]
     ],
     "rep": [
-     "Frostwolf Clan",
+     "Undercity",
      "Revered",
-     88
+     63
     ],
     "share": "p7StRJ1Y"
    },
@@ -301,7 +301,7 @@
     ],
     "rep": [
      "Stormwind",
-     "Honored",
+     "Revered",
      50
     ],
     "share": "XsA712YT"
@@ -486,12 +486,17 @@
       "Enchanting",
       57,
       75
+     ],
+     [
+      "Engineering",
+      1,
+      75
      ]
     ],
     "rep": [
-     "Frostwolf Clan",
+     "Orgrimmar",
      "Revered",
-     79
+     56
     ],
     "share": "hzEKF2CT"
    }
