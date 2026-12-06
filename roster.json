@@ -378,7 +378,7 @@
     "slug": "asmongold-thereal",
     "render": "165/4427685",
     "bg": "human",
-    "level": 59,
+    "level": 60,
     "ilvl": 43,
     "race": "Human",
     "cls": "Warrior",
@@ -411,7 +411,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     65
+     67
     ],
     "share": "FvzjhwOX"
    }
