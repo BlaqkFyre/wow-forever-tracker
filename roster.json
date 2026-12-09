@@ -38,7 +38,7 @@
      [
       "Cooking",
       58,
-      75
+      150
      ],
      [
       "Fishing",
@@ -158,7 +158,7 @@
     "ilvl": 53,
     "race": "Human",
     "cls": "Paladin",
-    "spec": "Retribution",
+    "spec": "Protection",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "Crusade",
@@ -484,7 +484,7 @@
      ],
      [
       "Enchanting",
-      59,
+      60,
       75
      ],
      [
@@ -658,14 +658,14 @@
      ],
      [
       "Cooking",
-      60,
+      100,
       150
      ]
     ],
     "rep": [
      "Stormpike Guard",
      "Revered",
-     53
+     54
     ],
     "share": "DMJvcnex"
    }
