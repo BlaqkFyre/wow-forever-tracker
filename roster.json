@@ -158,7 +158,7 @@
     "ilvl": 53,
     "race": "Human",
     "cls": "Paladin",
-    "spec": "Protection",
+    "spec": "Retribution",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "Crusade",
@@ -192,7 +192,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     58
+     60
     ],
     "share": "DZDl8oYa"
    }
