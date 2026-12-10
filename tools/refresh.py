@@ -482,10 +482,29 @@ def main():
         ch["ruleset"] = (c.get("ruleset") or {}).get("name", ch.get("ruleset", ""))
         time.sleep(0.4)
 
-    # any item still without a level: ForeverChanges' item level ("l"), then the last known one
+    # any item still without a level: ForeverChanges' item level ("l"), then the last known one,
+    # then a ForeverChanges item with the same name, then a piece of the same set in the same slot.
+    # (Forever gives some set pieces new item ids that neither the Armory nor ForeverChanges has a level for.)
+    def set_slot(lines):
+        lines = lines if isinstance(lines, list) else []
+        st = next((re.sub(r"\s*\(\d+/\d+\)$", "", l) for l in lines
+                   if isinstance(l, str) and re.search(r"\(\d+/\d+\)$", l) and not l.startswith("(")), None)
+        sl = next((l.split("\t")[0] for l in lines if isinstance(l, str) and "\t" in l), None)
+        return st, sl
+    fc_name, fc_set = {}, {}
+    for f in FC.values():
+        if not f.get("l"): continue
+        fc_name.setdefault(f.get("n"), f["l"])
+        st, sl = set_slot(f.get("x"))
+        if st and sl: fc_set.setdefault((st, sl), []).append(f["l"])
     for iid, it in ITEMS.items():
         if not it["il"]:
-            it["il"] = (FC.get(iid) or {}).get("l") or old_il.get(str(iid))
+            it["il"] = (FC.get(iid) or {}).get("l") or old_il.get(str(iid)) or fc_name.get(it["n"])
+            if not it["il"]:
+                ls = fc_set.get(set_slot(it["x"]))
+                if ls:
+                    it["il"] = max(set(ls), key=ls.count)
+                    print(f"Item level for item {iid} ({it['n']}) taken from its set's {set_slot(it['x'])[1]} piece ({it['il']})")
             if not it["il"]: print(f"No item level anywhere for item {iid} ({it['n']})")
     if bad: print("Characters that failed:", *bad, sep="\n  ")
     if not C:

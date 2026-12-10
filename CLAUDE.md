@@ -47,7 +47,7 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 - If someone other than Luke asks to remove a card, it waits until Luke adds the `approved` label.
 - Live Twitch status comes from DecAPI and is checked every 15 minutes in the browser.
 
-## Current state (as of 25 Nov 2026)
+## Current state (as of 10 Dec 2026)
 - 13 streamers: Sodapoppin, Towelliee (main plus a Ghalon Carter alt), Esfand, imaqtpie, Nmplol, Hammerdance, Asmongold, Mitch Jones, Gingi (EU), Xaryu, Bajheera, MOONMOON, and Quin69 (no character found yet).
 - Built: card flip with gear, Stats/Profs tabs, Talents popup, Twitch panel, swipeable cards on mobile (the desktop card scaled up with CSS `zoom` to 10px from each screen edge, centred, Add box just below the fold, other page text in the ! note; every card is the same size, alt stacks peek out above the card, and swiping loops from the last card to the first and back), news ticker, Add/Remove through GitHub issues with a realm picker and a confirm-before-remove step, and the 3-hourly refresh on GitHub (this replaced the Claude scheduled refresh task).
 - Level 60 badges have gold elite wings wrapped around the ring (inline SVG `ELITE_WINGS`, shine respects reduced motion).
@@ -56,7 +56,9 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 - Card title bar: after the streamer name, each tracker card has a small "⧉ solo" link to its solo page (the page ROSTER gets `solo`, the file name); on a solo page that spot is a "all cards" link back to the tracker. "· added" only shows for a day after a streamer joins (`added_at`, set by Add requests). The alt toggle (swap) sits in the art area, top right, below the flip button.
 - **Add and Remove are switched off for now** (Add box disabled with "Coming soon", 🗑 hidden via CSS). Luke doesn't want visitors sent to GitHub; re-enable once the new add flow exists (see backlog).
 - Abg Slayer (imaqtpie) hit 60 on 25 Nov; the Armory caught up, so his `level_seen` override is gone.
-- Raids unlock 9 Dec 2026, and the page shows a countdown.
+- Raids unlocked 9 Dec 2026 (the page had a countdown).
+- The refresh workflow has not failed since 21 Nov (no `.github/last-error.log`). GitHub only fires about 2 of the 8 scheduled runs a day, though, so the site updates roughly twice a day. That is GitHub throttling cron, not a bug; use Actions → Refresh tracker → Run workflow for an update now.
+- Some Forever set pieces have new item ids with no item level on the Armory or ForeverChanges (e.g. Xaryu's Sorcerer's Regalia, Gingi's Five Thunders). refresh.py now falls back to a ForeverChanges item with the same name, then the same set's piece in the same slot.
 
 ## Ideas / backlog
 - **Rethink how streamers and characters get added.** The GitHub issue form needs a GitHub account and the exact realm, and the VOD/Armory guessing isn't reliable. Luke doesn't want users to have to go through GitHub at all. Add/Remove are disabled on the page until this is built; design is still open.
@@ -68,7 +70,7 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 
 ## Next session
 - nl_kripp (Kripparrian) isn't on the tracker. As of 24 Nov he hadn't streamed WoW Forever on Twitch (his last 30 days of games had no WoW at all). Add him if he starts playing.
-- Check that the 3-hourly refresh after the 24 Nov pushes ran cleanly. Look for no `.github/last-error.log`, and Abg Slayer's stats still showing.
+- After the next refresh, check that no item in gear-data.js has a null item level, and the run log has no "No item level anywhere" lines.
 - Check the mobile layout on a real phone (my test browser can't load the Google fonts or run Safari, so real-phone checks matter): equal card sizes, the alt stack peeking above, the ! note, and the Add box just below the fold.
 
 ## Conventions
@@ -78,6 +80,7 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 - Test by opening `index.html` in a browser. Live status only works outside sandboxed viewers.
 
 ## Change log
+- 2026-12-10 — Item levels for Forever set pieces — refresh.py finds a level by item name, then by set and slot, for set pieces with new Forever ids (5 items had none); refresh workflow checked: no failures, GitHub just skips most scheduled runs
 - 2026-11-27 — Mobile swipe goes through every card, solo ticker shaded by time — the loop's position check used offsetLeft, which is in a different scale from scrollLeft under CSS zoom, so it skipped cards and jumped back to the first after ~7 swipes; it now measures on screen. Solo ticker shade is by news age, not position
 - 2026-11-27 — Fix null item levels, news ticker on solo cards — item levels fall back to ForeverChanges' data, and the page hides any still missing; solo pages get the ticker filtered to that streamer, newer items whiter; events.js keeps 200 events
 - 2026-11-25 — Solo pages per streamer, solo link on cards, alt toggle in the art — one share page per streamer (alts included, old per-character links kept); "⧉ solo" link after the streamer name, "all cards" link back on solo pages; swap button moved to the art's top right; "· added" only for a day
