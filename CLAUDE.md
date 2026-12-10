@@ -36,7 +36,7 @@ A single-page site (also installable as a PWA) that shows WoW Forever streamers'
 | `c/*.html`, `share-links.md` | Generated solo card share pages (one per streamer, plus older per-character links), and the list of their links |
 | `previews/gear-style-previews.html` | Old mockups of the gear styles. The live page doesn't use it. |
 
-The Armory sometimes returns a character without stats or item levels. `refresh.py` then keeps that character's last known stats (from `chars.js`) and ilvl (from `roster.json`). Item levels come from the Armory, then ForeverChanges' item data (`"l"` in its items JSON), then the last known value from `gear-data.js`; anything still missing is logged. The page never shows a missing item level as "null".
+The Armory sometimes returns a character without stats or item levels. `refresh.py` then keeps that character's last known stats (from `chars.js`). The Armory no longer sends a character's average item level at all, so `refresh.py` works it out the way the game does: total item level over the 17 gear slots (no shirt or tabard; an empty slot counts 0; a two-hander counts in the off hand too), divided by 17 and rounded down. Item levels come from the Armory, then ForeverChanges' item data (`"l"` in its items JSON), then the last known value from `gear-data.js`; anything still missing is logged. The page never shows a missing item level as "null".
 
 The Armory can also lag behind the game on level. Add `"level_seen": N` to a character in `roster.json` and the refresh shows that level until the Armory reaches it, then removes the field.
 
@@ -80,6 +80,7 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 - Test by opening `index.html` in a browser. Live status only works outside sandboxed viewers.
 
 ## Change log
+- 2026-12-10 — Character item level worked out from gear — the Armory stopped sending averageItemLevel, so every card's ilvl had frozen at its 21–25 Nov value (Asmongold 43, real 58); refresh.py now averages the equipped items over 17 slots like the game
 - 2026-12-10 — Item levels for Forever set pieces — refresh.py finds a level by item name, then by set and slot, for set pieces with new Forever ids (5 items had none); refresh workflow checked: no failures, GitHub just skips most scheduled runs
 - 2026-11-27 — Mobile swipe goes through every card, solo ticker shaded by time — the loop's position check used offsetLeft, which is in a different scale from scrollLeft under CSS zoom, so it skipped cards and jumped back to the first after ~7 swipes; it now measures on screen. Solo ticker shade is by news age, not position
 - 2026-11-27 — Fix null item levels, news ticker on solo cards — item levels fall back to ForeverChanges' data, and the page hides any still missing; solo pages get the ticker filtered to that streamer, newer items whiter; events.js keeps 200 events

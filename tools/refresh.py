@@ -392,7 +392,7 @@ def main():
         for it in j["items"]: FC[it["i"]] = it
     SRC = json.loads(get("https://foreverchanges.pro/items/sources.json"))["items"]
 
-    ITEMS, C, CH, show_ids, renders, bad = {}, {}, {}, [], {}, []
+    ITEMS, C, CH, show_ids, renders, bad, twoh = {}, {}, {}, [], {}, [], set()
     # last known stats, kept when the Armory sometimes sends a character without them
     old_stats = {}
     try:
@@ -416,8 +416,7 @@ def main():
             print(f"Armory shows {slug} at {lv}; using level {seen} seen in game until it catches up"); lv = seen
         elif seen:
             ch.pop("level_seen", None)
-        if il is None and ch.get("ilvl") is not None:
-            il = ch["ilvl"]; print(f"No item level on the Armory for {slug} this time; kept the last known one ({il})")
+        # (the Armory stopped sending averageItemLevel; if it's missing it's worked out from the gear below)
         C[slug] = [lv, il, {}]
         ch["level"], ch["ilvl"] = lv, il
         ch["guild"] = (c.get("guild") or {}).get("name") or ""
@@ -444,6 +443,7 @@ def main():
         mine = []
         for k, g in (c.get("gear") or {}).items():
             iid = (g.get("item") or {}).get("id", g.get("id")); C[slug][2][k] = iid; mine.append((k, iid))
+            if k == "weapon" and (g.get("inventory_type") or {}).get("type") == "TWOHWEAPON": twoh.add(slug)
             gl = (g.get("level") or {}).get("value")
             if iid in ITEMS:
                 if ITEMS[iid]["il"] is None and gl: ITEMS[iid]["il"] = gl
@@ -506,6 +506,14 @@ def main():
                     it["il"] = max(set(ls), key=ls.count)
                     print(f"Item level for item {iid} ({it['n']}) taken from its set's {set_slot(it['x'])[1]} piece ({it['il']})")
             if not it["il"]: print(f"No item level anywhere for item {iid} ({it['n']})")
+    # character item level when the Armory sends none: the game's average over the 17 gear slots
+    # (shirt and tabard don't count, an empty slot counts as 0, a two-hander also fills the off hand)
+    for slug, (lv, il, gear) in C.items():
+        if il is not None: continue
+        lv_of = lambda k: (ITEMS.get(gear.get(k)) or {}).get("il") or 0
+        tot = sum(lv_of(k) for k in gear if k not in ("shirt", "tabard"))
+        if slug in twoh and "offhand" not in gear: tot += lv_of("weapon")
+        C[slug][1] = by_slug[slug]["ilvl"] = int(tot / 17) if tot else None
     if bad: print("Characters that failed:", *bad, sep="\n  ")
     if not C:
         print("Every character failed; stopping without changes."); sys.exit(1)
