@@ -158,7 +158,7 @@
     "ilvl": 53,
     "race": "Human",
     "cls": "Paladin",
-    "spec": "Protection",
+    "spec": "Retribution",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "Crusade",
@@ -290,7 +290,7 @@
      ],
      [
       "Blacksmithing",
-      231,
+      235,
       300
      ],
      [
@@ -302,7 +302,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     52
+     53
     ],
     "share": "XsA712YT"
    }
@@ -483,13 +483,13 @@
       300
      ],
      [
-      "Enchanting",
-      60,
-      75
+      "Engineering",
+      250,
+      300
      ],
      [
-      "Engineering",
-      1,
+      "Enchanting",
+      60,
       75
      ]
     ],
@@ -537,7 +537,7 @@
      ],
      [
       "Enchanting",
-      262,
+      265,
       300
      ],
      [
