@@ -1349,7 +1349,7 @@ function gearBackHTML(e, c, stack){
 
 const REFRESH_MS = 900000;
 const state = {}; const idx = {}; const open = new Set(); const flipped = new Set(); const twOpen = new Set();
-let blocked=0, attempted=0;
+let blocked=0, attempted=0, lastSeen="";
 function store(k,v){try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; }}
 // Solo card pages (c/<name>.html) set window.SOLO_FORCE to a character slug or channel: only that card shows
 const SOLO = String(window.SOLO_FORCE || "").trim().toLowerCase();
@@ -1378,7 +1378,6 @@ function card(e){
   const art = (c.bg?`<img class="bgimg" alt="" src="${BG}${c.bg}.jpg" onerror="this.remove()">`:"")
     + (img?`<div class="fx fx-${fxType(c)}"></div><div class="hit" title="Tap the character"></div><img class="render" alt="${esc(c.name)}" src="${img}" onerror="if(!this.dataset.f&&'${c.render||""}'){this.dataset.f=1;this.src='${RENDER}${c.render||""}-main-raw.png'}else{this.nextElementSibling.style.display='grid';this.remove()}">`:"")
     + `<div class="glyph"${img?' style="display:none"':''}><svg viewBox="0 0 100 100">${k.g}</svg></div>`;
-  const np = s.title ? `<p>${live?"Now":"Last"}: <b>${esc(s.game||"")}</b> · ${esc(s.title)}</p>` : "";
   return `<article class="card ${live?"is-live":""} ${stack?"stack":""} ${flipped.has(e.ch)&&hasGear?"back":""}" style="--cc:${k.c};${next?`--cc2:${(CLASS[next.cls]||CLASS.Unknown).c}`:""}" data-ch="${e.ch}">
    <div class="flip"><div class="inner gf" ${hasGear?`data-flip="${e.ch}"`:""}>
     <div class="titlebar tb-front">
@@ -1416,7 +1415,7 @@ function render(){
   G.innerHTML = list.map(card).join("");
   loopEnds(G, sl);
   const n = list.filter(e=>state[e.ch]?.live===true).length;
-  document.getElementById("liveCount").textContent = attempted && blocked<attempted ? `${n} of ${list.length} live ·` : "";
+  document.getElementById("liveCount").textContent = list.some(e=>state[e.ch]&&!state[e.ch].err) ? `${n} of ${list.length} live ·` : "";
 }
 
 // ---------- phones: swiping past the last card wraps to the first, and back ----------
@@ -1453,19 +1452,23 @@ function loopEnds(G, sl){
 async function txt(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return (await r.text()).trim();}
 async function check(ch){
   attempted++;
-  try{ const [up,title,game]=await Promise.all([txt(`https://decapi.me/twitch/uptime/${ch}`),txt(`https://decapi.me/twitch/title/${ch}`).catch(()=>""),txt(`https://decapi.me/twitch/game/${ch}`).catch(()=>"")]);
+  // DecAPI allows ~100 requests per visitor per window, so: uptime for everyone, the game only for live channels
+  try{ const up=await txt(`https://decapi.me/twitch/uptime/${ch}`);
     const off=/offline/i.test(up), bad=/not found|error|invalid/i.test(up);
+    const game = bad||off ? "" : await txt(`https://decapi.me/twitch/game/${ch}`).catch(()=>"");
     state[ch]= bad?{err:true}:{live:!off,uptime: off?"":up.replace(/,? ?\d+ seconds?/,"").replace(/ hours?/,"h").replace(/ minutes?/,"m").replace(/,/g,""),
-      title, game, thumb: off?"":`https://static-cdn.jtvnw.net/previews-ttv/live_user_${ch}-440x248.jpg?t=${Date.now()}`};
-  }catch(e){blocked++;state[ch]={err:true};}
+      game, thumb: off?"":`https://static-cdn.jtvnw.net/previews-ttv/live_user_${ch}-440x248.jpg?t=${Date.now()}`};
+  }catch(e){blocked++; if(!state[ch]||state[ch].err) state[ch]={err:true};}  // a failed check (e.g. rate limited) keeps the last known status
 }
 async function refreshAll(){
   blocked=0;attempted=0;document.getElementById("lastCheck").textContent="Checking Twitch…";
   await Promise.all(entries().map(e=>check(e.ch)));
   render(); renderTicker();
-  const all = attempted && blocked===attempted;
-  document.getElementById("banner").style.display = all?"block":"none";
-  document.getElementById("lastCheck").textContent = all ? "Live status unavailable here" : "Updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" · every 15 min";
+  const all = attempted && blocked===attempted, known = all && entries().some(e=>state[e.ch]&&!state[e.ch].err);
+  document.getElementById("banner").style.display = all&&!known?"block":"none";
+  if (all) { if (known) lastSeen = lastSeen.replace(/ · .*$/,"") + " · couldn’t recheck"; else lastSeen = "Live status unavailable here"; }
+  else lastSeen = "Updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" · every 15 min";
+  document.getElementById("lastCheck").textContent = lastSeen;
 }
 function raidCountdown(){ const d=Math.ceil((new Date("2026-12-09T23:00:00Z")-Date.now())/86400000); document.getElementById("raidCountdown").textContent = d>0?`· ${d} days`:"· open"; }
 

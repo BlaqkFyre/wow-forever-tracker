@@ -45,7 +45,7 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 ## How Add / Remove work
 - The page's Add button and the 🗑 button on a card open a pre-filled GitHub issue form. The labels `add-streamer` and `remove-streamer` trigger the workflow, which edits `roster.json`, rebuilds, comments on the issue and closes it.
 - If someone other than Luke asks to remove a card, it waits until Luke adds the `approved` label.
-- Live Twitch status comes from DecAPI and is checked every 15 minutes in the browser.
+- Live Twitch status comes from DecAPI and is checked every 15 minutes in the browser. DecAPI allows about 100 requests per visitor per window, so each check asks for uptime for every channel and the game only for live ones (15 requests with 2 live, was 39). If a check fails (e.g. rate limited), cards keep their last known status and the header says "couldn’t recheck"; the "unavailable here" banner only shows when no status ever loaded.
 
 ## Current state (as of 10 Dec 2026)
 - 13 streamers: Sodapoppin, Towelliee (main plus a Ghalon Carter alt), Esfand, imaqtpie, Nmplol, Hammerdance, Asmongold, Mitch Jones, Gingi (EU), Xaryu, Bajheera, MOONMOON, and Quin69 (no character found yet).
@@ -72,7 +72,6 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 - nl_kripp (Kripparrian) isn't on the tracker. As of 24 Nov he hadn't streamed WoW Forever on Twitch (his last 30 days of games had no WoW at all). Add him if he starts playing.
 - After the next refresh, check that no item in gear-data.js has a null item level, and the run log has no "No item level anywhere" lines.
 - Mobile layout checked in the test browser on 10 Dec at 360, 375 and 430 px wide: cards 10px from each edge, alt stack peeks above, ! note complete, Add box starts exactly at the fold, swipe loop wraps both ways. Still worth a look on a real iPhone (Safari) since the test browser isn't Safari.
-- DecAPI allows 100 requests per IP per window and each page load sends 3 per channel (39). Reloading about 3 times in a minute (or the tracker plus a couple of solo pages) gets 429s, which the browser reports as CORS errors, and cards show no live status until it resets. Fix idea: fetch uptime for everyone, and title/game only for live channels or when an offline card's Twitch panel opens (it shows "Last: game · title").
 
 ## Conventions
 - Keep it a single page, with no frameworks and no build step.
@@ -81,6 +80,7 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 - Test by opening `index.html` in a browser. Live status only works outside sandboxed viewers.
 
 ## Change log
+- 2026-12-10 — Fewer live-status requests, keep status when rate limited — uptime for every channel, game only for live ones, title dropped (it was never shown); a failed check keeps the last known status instead of blanking the cards
 - 2026-12-10 — Same card height with no item level — the class/ILVL row has a fixed height, so a card with no item level (Quin69's "Not in Azeroth") is no longer 2px shorter than the rest
 - 2026-12-10 — Character item level worked out from gear — the Armory stopped sending averageItemLevel, so every card's ilvl had frozen at its 21–25 Nov value (Asmongold 43, real 58); refresh.py now averages the equipped items over 17 slots like the game
 - 2026-12-10 — Item levels for Forever set pieces — refresh.py finds a level by item name, then by set and slot, for set pieces with new Forever ids (5 items had none); refresh workflow checked: no failures, GitHub just skips most scheduled runs
