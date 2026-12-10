@@ -71,7 +71,8 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 ## Next session
 - nl_kripp (Kripparrian) isn't on the tracker. As of 24 Nov he hadn't streamed WoW Forever on Twitch (his last 30 days of games had no WoW at all). Add him if he starts playing.
 - After the next refresh, check that no item in gear-data.js has a null item level, and the run log has no "No item level anywhere" lines.
-- Check the mobile layout on a real phone (my test browser can't load the Google fonts or run Safari, so real-phone checks matter): equal card sizes, the alt stack peeking above, the ! note, and the Add box just below the fold.
+- Mobile layout checked in the test browser on 10 Dec at 360, 375 and 430 px wide: cards 10px from each edge, alt stack peeks above, ! note complete, Add box starts exactly at the fold, swipe loop wraps both ways. Still worth a look on a real iPhone (Safari) since the test browser isn't Safari.
+- DecAPI allows 100 requests per IP per window and each page load sends 3 per channel (39). Reloading about 3 times in a minute (or the tracker plus a couple of solo pages) gets 429s, which the browser reports as CORS errors, and cards show no live status until it resets. Fix idea: fetch uptime for everyone, and title/game only for live channels or when an offline card's Twitch panel opens (it shows "Last: game · title").
 
 ## Conventions
 - Keep it a single page, with no frameworks and no build step.
@@ -80,6 +81,7 @@ Don't hand-edit the generated files. Change `refresh.py` or `roster.json` and le
 - Test by opening `index.html` in a browser. Live status only works outside sandboxed viewers.
 
 ## Change log
+- 2026-12-10 — Same card height with no item level — the class/ILVL row has a fixed height, so a card with no item level (Quin69's "Not in Azeroth") is no longer 2px shorter than the rest
 - 2026-12-10 — Character item level worked out from gear — the Armory stopped sending averageItemLevel, so every card's ilvl had frozen at its 21–25 Nov value (Asmongold 43, real 58); refresh.py now averages the equipped items over 17 slots like the game
 - 2026-12-10 — Item levels for Forever set pieces — refresh.py finds a level by item name, then by set and slot, for set pieces with new Forever ids (5 items had none); refresh workflow checked: no failures, GitHub just skips most scheduled runs
 - 2026-11-27 — Mobile swipe goes through every card, solo ticker shaded by time — the loop's position check used offsetLeft, which is in a different scale from scrollLeft under CSS zoom, so it skipped cards and jumped back to the first after ~7 swipes; it now measures on screen. Solo ticker shade is by news age, not position
