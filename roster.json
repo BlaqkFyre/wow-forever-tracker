@@ -155,7 +155,7 @@
     "render": "76/7621452",
     "bg": "human",
     "level": 60,
-    "ilvl": 62,
+    "ilvl": 64,
     "race": "Human",
     "cls": "Paladin",
     "spec": "Retribution",
@@ -270,7 +270,7 @@
     "render": "194/3835842",
     "bg": "gnome",
     "level": 60,
-    "ilvl": 62,
+    "ilvl": 61,
     "race": "Gnome",
     "cls": "Warrior",
     "spec": "Fury",
@@ -285,7 +285,7 @@
      ],
      [
       "First Aid",
-      240,
+      243,
       300
      ],
      [
