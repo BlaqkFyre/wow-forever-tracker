@@ -155,7 +155,7 @@
     "render": "76/7621452",
     "bg": "human",
     "level": 60,
-    "ilvl": 56,
+    "ilvl": 57,
     "race": "Human",
     "cls": "Paladin",
     "spec": "Protection",
@@ -352,7 +352,7 @@
      ],
      [
       "Enchanting",
-      4,
+      9,
       75
      ]
     ],
