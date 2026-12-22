@@ -12,7 +12,7 @@
     "render": "67/4356931",
     "bg": "night_elf",
     "level": 60,
-    "ilvl": 59,
+    "ilvl": 58,
     "race": "Night Elf",
     "cls": "Druid",
     "spec": "Balance",
@@ -42,7 +42,7 @@
      ],
      [
       "Fishing",
-      1,
+      21,
       75
      ]
     ],
