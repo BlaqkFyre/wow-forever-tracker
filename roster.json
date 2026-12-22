@@ -155,7 +155,7 @@
     "render": "76/7621452",
     "bg": "human",
     "level": 60,
-    "ilvl": 60,
+    "ilvl": 61,
     "race": "Human",
     "cls": "Paladin",
     "spec": "Protection",
@@ -226,11 +226,6 @@
       300
      ],
      [
-      "Blacksmithing",
-      129,
-      150
-     ],
-     [
       "First Aid",
       50,
       150
@@ -238,6 +233,11 @@
      [
       "Fishing",
       28,
+      75
+     ],
+     [
+      "Enchanting",
+      4,
       75
      ],
      [
