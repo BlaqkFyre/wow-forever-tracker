@@ -155,10 +155,10 @@
     "render": "76/7621452",
     "bg": "human",
     "level": 60,
-    "ilvl": 64,
+    "ilvl": 63,
     "race": "Human",
     "cls": "Paladin",
-    "spec": "Retribution",
+    "spec": "Protection",
     "faction": "ally",
     "ruleset": "PvP",
     "guild": "Crusade",
@@ -171,7 +171,7 @@
      [
       "Engineering",
       225,
-      225
+      300
      ],
      [
       "Blacksmithing",
