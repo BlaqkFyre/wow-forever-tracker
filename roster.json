@@ -237,7 +237,7 @@
      ],
      [
       "Enchanting",
-      4,
+      8,
       75
      ],
      [
@@ -270,7 +270,7 @@
     "render": "194/3835842",
     "bg": "gnome",
     "level": 60,
-    "ilvl": 60,
+    "ilvl": 61,
     "race": "Gnome",
     "cls": "Warrior",
     "spec": "Arms",
@@ -352,7 +352,7 @@
      ],
      [
       "Enchanting",
-      9,
+      14,
       75
      ]
     ],
