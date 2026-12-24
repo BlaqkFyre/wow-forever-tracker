@@ -12,7 +12,7 @@
     "render": "67/4356931",
     "bg": "night_elf",
     "level": 60,
-    "ilvl": 59,
+    "ilvl": 63,
     "race": "Night Elf",
     "cls": "Druid",
     "spec": "Balance",
@@ -26,14 +26,14 @@
       300
      ],
      [
-      "Leatherworking",
-      251,
+      "First Aid",
+      300,
       300
      ],
      [
-      "First Aid",
-      214,
-      225
+      "Leatherworking",
+      251,
+      300
      ],
      [
       "Cooking",
@@ -155,7 +155,7 @@
     "render": "76/7621452",
     "bg": "human",
     "level": 60,
-    "ilvl": 63,
+    "ilvl": 62,
     "race": "Human",
     "cls": "Paladin",
     "spec": "Protection",
@@ -464,7 +464,7 @@
     "bg": "windshaper_skyborne",
     "region": "EU",
     "level": 60,
-    "ilvl": 64,
+    "ilvl": 65,
     "race": "Windshaper Skyborne",
     "cls": "Shaman",
     "spec": "Enhancement",
