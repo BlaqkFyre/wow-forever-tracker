@@ -69,7 +69,7 @@
     "render": "254/546046",
     "bg": "undead",
     "level": 60,
-    "ilvl": 64,
+    "ilvl": 63,
     "race": "Undead",
     "cls": "Paladin",
     "spec": "Protection",
@@ -155,7 +155,7 @@
     "render": "76/7621452",
     "bg": "human",
     "level": 60,
-    "ilvl": 66,
+    "ilvl": 65,
     "race": "Human",
     "cls": "Paladin",
     "spec": "Protection",
@@ -192,7 +192,7 @@
     "rep": [
      "Stormwind",
      "Revered",
-     61
+     62
     ],
     "share": "DZDl8oYa"
    }
@@ -226,6 +226,11 @@
       300
      ],
      [
+      "Engineering",
+      175,
+      225
+     ],
+     [
       "First Aid",
       50,
       150
@@ -233,11 +238,6 @@
      [
       "Fishing",
       28,
-      75
-     ],
-     [
-      "Enchanting",
-      10,
       75
      ],
      [
